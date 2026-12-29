@@ -3,98 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bounce &amp; Rise — Official Page</title>
+  <title>Bounce &amp; Rise — Arcade Vertical Climber | SouL Developers</title>
+  <meta name="description" content="Outrun the rising molten core in Bounce & Rise. 69 ball skins, 4 reactor sectors, and real-time online multiplayer for up to 11 players." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #171C22;
-      --surface: #232931;
-      --elevated: #2E3640;
-      --border: #56626E;
-      --text: #F2F4F7;
-      --muted: #9AA6B2;
-      --gold: #C9A258;
-      --cyan: #3EC7D6;
-      --red: #E04F44;
+      --bg: #0B0E14;
+      --surface: #131822;
+      --surface-2: #1A2130;
+      --border: #283247;
+      --text: #F4F7FC;
+      --muted: #98A5BA;
+      --gold: #F5B942;
+      --cyan: #38BDF8;
+      --ember: #F97316;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(800px circle at 10% -10%, rgba(245, 185, 66, 0.16), transparent 55%),
+        radial-gradient(700px circle at 95% 15%, rgba(56, 189, 248, 0.14), transparent 50%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 24px 16px 48px;
+      line-height: 1.55;
+      padding: 20px 16px 60px;
+      min-height: 100vh;
     }
-    .container { max-width: 780px; margin: 0 auto; }
+    a { color: inherit; text-decoration: none; }
+    .shell { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-radius: 999px;
+      background: rgba(19, 24, 34, 0.85); border: 1px solid var(--border);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px 6px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em;
+    }
+    .brand-icon {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--ember));
+      color: #0B0E14; display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.72rem;
+    }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-links a { padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+
+    .pill-cta { display: inline-flex; align-items: center; gap: 6px; }
+    .pill-label {
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--gold); color: #0B0E14; font-weight: 800; font-size: 0.82rem;
+    }
+    .pill-circle {
+      width: 36px; height: 36px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--gold);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800;
+    }
+
+    .hero {
+      border-radius: 28px; border: 1px solid var(--border); overflow: hidden;
+      background:
+        radial-gradient(600px circle at 12% 0%, rgba(245, 185, 66, 0.2), transparent 55%),
+        radial-gradient(600px circle at 92% 30%, rgba(249, 115, 22, 0.16), transparent 55%),
+        var(--surface);
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 24px;
+      padding: 40px 36px 34px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(245, 185, 66, 0.14); border: 1px solid rgba(245, 185, 66, 0.35);
+      color: var(--gold); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2.1rem, 4.4vw, 3.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 14px; }
+    h1 span { color: var(--gold); }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 500px; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .ghost-btn {
+      padding: 10px 18px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+      font-size: 0.84rem; font-weight: 700; color: var(--text);
+    }
+    .ghost-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat {
+      border-radius: 20px; border: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.65); padding: 18px;
+    }
+    .stat-k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
+    .stat-v { font-size: 1.7rem; font-weight: 800; color: var(--gold); margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+    .stat-d { font-size: 0.78rem; color: var(--muted); }
+
+    .marquee {
+      background: linear-gradient(90deg, #F5B942, #F97316, #F5B942);
+      color: #0B0E14; padding: 10px 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; width: max-content; animation: slide 24s linear infinite;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+    }
+    .marquee-track span { padding: 0 22px; }
+    @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      border-radius: 22px; border: 1px solid var(--border);
+      background: var(--surface); padding: 24px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
-    .badge {
-      display: inline-block;
-      background: #2A241A;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 4px;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
+    .card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .card h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .card-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cyan); font-weight: 700; margin-bottom: 8px; }
+
+    .support {
+      border-radius: 24px; border: 1px solid var(--border);
+      background: var(--surface); padding: 26px 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
     }
-    h1 { font-size: 28px; letter-spacing: 0.06em; margin-bottom: 8px; }
-    h2 { font-size: 16px; color: var(--gold); margin-bottom: 10px; }
-    p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
-    ul { margin-left: 18px; color: var(--muted); font-size: 14px; }
-    li { margin-bottom: 6px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 11px 18px;
-      border-radius: 5px;
-      border: 2px solid #14181D;
+    .support p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .support code { font-family: 'JetBrains Mono', monospace; color: var(--cyan); }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 0.8rem;
     }
-    .btn-primary { background: var(--gold); color: #14181D; }
-    .btn-steel { background: var(--elevated); color: var(--text); border-color: var(--border); }
-    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
-    a { color: var(--cyan); }
+    footer a:hover { color: var(--gold); }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 28px 22px; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <span class="badge">SOUL DEVELOPERS • ANDROID ARCADE</span>
-      <h1>BOUNCE &amp; RISE</h1>
-      <p>Outrun the rising molten core in a fast-paced cel-shaded 2D vertical climber. Bounce higher, hit golden springs, collect points, unlock 69 unique ball skins, and compete online with up to 11 players.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="./privacy-policy.html">Privacy Policy</a>
-        <a class="btn btn-steel" href="./terms.html">Terms of Service</a>
+  <div class="shell">
+    <header class="navbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">BR</span>
+        <span>Bounce &amp; Rise</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="./privacy-policy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+      <a class="pill-cta" href="mailto:developervishal24722@gmail.com">
+        <span class="pill-label">Support</span>
+        <span class="pill-circle">↗</span>
+      </a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">SouL Developers • Android Arcade</span>
+          <h1>Outrun the <span>Molten Core.</span></h1>
+          <p>A fast-paced cel-shaded 2D vertical climber. Bounce off riveted steel walls, hit golden springs, unlock 69 custom ball skins, and battle online with up to 11 players.</p>
+          <div class="actions">
+            <a class="pill-cta" href="#features">
+              <span class="pill-label">Key Features</span>
+              <span class="pill-circle">→</span>
+            </a>
+            <a class="ghost-btn" href="./privacy-policy.html">Privacy Policy</a>
+            <a class="ghost-btn" href="./terms.html">Terms</a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-k">Ball Skins</div>
+            <div class="stat-v">69</div>
+            <div class="stat-d">Unlockable patterned orbs</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Sectors</div>
+            <div class="stat-v">4</div>
+            <div class="stat-d">Dynamic zones every 100m</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Multiplayer</div>
+            <div class="stat-v">11P</div>
+            <div class="stat-d">Universal &amp; Private rooms</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Leaderboard</div>
+            <div class="stat-v">Top 50</div>
+            <div class="stat-d">Global weekly rankings</div>
+          </div>
+        </div>
       </div>
-    </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Dark Reactor • Toxic Acid Lab • Neon Cyber Core • Void Chamber • 69 Ball Skins • 11-Player Rooms • Rank #1 Spectator •</span>
+          <span>Dark Reactor • Toxic Acid Lab • Neon Cyber Core • Void Chamber • 69 Ball Skins • 11-Player Rooms • Rank #1 Spectator •</span>
+        </div>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>KEY FEATURES</h2>
-      <ul>
-        <li><strong>Responsive Controls:</strong> Tap left or right to steer and ricochet off riveted steel walls.</li>
-        <li><strong>4 Dynamic Reactor Sectors:</strong> Climb through Dark Reactor, Toxic Acid Lab, Neon Cyber Core, and Void Chamber every 100m.</li>
-        <li><strong>69 Unique Ball Skins:</strong> Unlock custom patterned orbs using Points earned in every match.</li>
-        <li><strong>Real-Time Online Multiplayer:</strong> Universal Rooms (5–11 players) and 6-digit Private Rooms with friends, Rank #1 Spectator Mode, and Global Weekly Top 50 Leaderboards.</li>
-      </ul>
-    </div>
+    <section id="features" class="grid">
+      <div class="card">
+        <div class="card-num">01 • CONTROLS</div>
+        <h2>Responsive Steel-Wall Physics</h2>
+        <p>Tap left or right to steer tightly, chain golden springs, and ricochet off riveted steel walls before the molten core catches up.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02 • WORLDS</div>
+        <h2>4 Dynamic Reactor Sectors</h2>
+        <p>Climb through Dark Reactor, Toxic Acid Lab, Neon Cyber Core, and Void Chamber—transforming visually every 100 meters.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03 • CUSTOMIZATION</div>
+        <h2>69 Unique Ball Skins</h2>
+        <p>Collect points in every run to unlock custom patterned orbs and stand out in online lobbies and leaderboards.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04 • ONLINE</div>
+        <h2>Real-Time Multiplayer &amp; Spectator</h2>
+        <p>Jump into Universal Rooms (5–11 players) or 6-digit Private Rooms with friends, plus Rank #1 Spectator Mode and Weekly Top 50 leaderboards.</p>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>SUPPORT &amp; CONTACT</h2>
-      <p>Have feedback, bug reports, or data deletion requests for <strong>Bounce &amp; Rise</strong> (<code>com.developer.yuvrajkaapp</code>)?</p>
-      <p>Contact us at: <a href="mailto:developervishal24722@gmail.com">developervishal24722@gmail.com</a></p>
-    </div>
+    <section class="support">
+      <div>
+        <h2 style="font-size:1.25rem;font-weight:800;">Support &amp; Data Requests</h2>
+        <p>Feedback, bug reports, or deletion requests for <strong>Bounce &amp; Rise</strong> (<code>com.developer.yuvrajkaapp</code>).</p>
+      </div>
+      <a class="pill-cta" href="mailto:developervishal24722@gmail.com">
+        <span class="pill-label">developervishal24722@gmail.com</span>
+        <span class="pill-circle">↗</span>
+      </a>
+    </section>
 
-    <footer>&copy; 2026 SouL Developers. All rights reserved.</footer>
+    <footer>
+      <span>&copy; 2026 SouL Developers. All rights reserved.</span>
+      <div style="display:flex;gap:16px;">
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="https://developervishal24722.github.io/">SouL Developers Hub</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
